@@ -1,0 +1,235 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #030303;
+  --color-signal: #f4f1e8;
+  --color-graphite: #171717;
+  --color-deep-space: #071426;
+  --color-gold: #b89b5e;
+
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-eb-garamond);
+  --font-mono: var(--font-plex-mono);
+}
+
+:root {
+  color-scheme: dark;
+  --entrance-delay: 80ms;
+  --entrance-duration: 720ms;
+
+  /* Institutional easing: confident deceleration, never elastic. */
+  --ease-aphelios: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-long: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Opacity tiers: one scale, applied everywhere. */
+  --sig-emphasis: 1;        /* headings, hero, full-strength lines */
+  --sig-body: 0.82;         /* editorial serif body, full-weight */
+  --sig-secondary: 0.68;    /* standard body, supporting copy */
+  --sig-label: 0.55;        /* mono eyebrows, section labels */
+  --sig-tertiary: 0.40;     /* roman numerals, micro hints */
+  --sig-quiet: 0.25;        /* EST. mark, distant signatures */
+  --sig-divider: 0.10;      /* hairlines, section rules */
+
+  /* Rhythm: one vertical step, used for section spacing. */
+  --rhythm: clamp(4rem, 8vw, 7rem);
+}
+
+html {
+  background: var(--color-void);
+  scroll-behavior: smooth;
+  /* Respect device safe areas on iOS / Android edge-to-edge. */
+  padding-top: env(safe-area-inset-top);
+  padding-right: env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  /* Prevent overscroll bounce from showing non-brand background on mobile. */
+  overscroll-behavior-y: none;
+}
+
+html,
+body {
+  color: var(--color-signal);
+}
+
+body {
+  background: var(--color-void);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings:
+    "kern" 1,
+    "liga" 1,
+    "calt" 1,
+    "ss01" 1,
+    "cv11" 1;
+  font-variant-numeric: proportional-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.font-serif {
+  font-feature-settings:
+    "kern" 1,
+    "liga" 1,
+    "dlig" 1,
+    "onum" 1;
+  font-variant-numeric: oldstyle-nums;
+  font-kerning: normal;
+}
+
+/* Long-form editorial paragraphs: balance orphans/widows, constrain measure. */
+.prose-aphelios p {
+  text-wrap: pretty;
+  hanging-punctuation: first last;
+}
+
+.prose-aphelios {
+  max-width: 62ch;
+}
+
+.font-mono {
+  font-feature-settings:
+    "kern" 1,
+    "ss01" 1,
+    "calt" 1,
+    "zero" 1;
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: var(--color-signal);
+  color: var(--color-void);
+}
+
+/* Brand images render with slight crispness, no smoothing on hard edges. */
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* Links preserve brand opacity tier on idle, promote on hover. */
+a {
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+:where(a, button, [role="button"], [tabindex]):focus-visible {
+  outline: 1px solid var(--color-signal);
+  outline-offset: 4px;
+  border-radius: 1px;
+}
+
+/* Page-load entrance: opacity only. */
+@keyframes aphelios-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+[data-enter] {
+  opacity: 0;
+  animation: aphelios-enter var(--entrance-duration) var(--ease-out-long) forwards;
+  animation-delay: var(--entrance-delay);
+}
+
+[data-enter="symbol"] {
+  --entrance-delay: 0ms;
+  --entrance-duration: 900ms;
+}
+[data-enter="one"]   { --entrance-delay: 260ms; }
+[data-enter="two"]   { --entrance-delay: 420ms; }
+[data-enter="three"] { --entrance-delay: 600ms; }
+[data-enter="four"]  { --entrance-delay: 820ms; }
+
+/* Scroll-driven reveal: fade in as sections enter the viewport. */
+@supports (animation-timeline: view()) {
+  [data-reveal] {
+    opacity: 0;
+    animation: aphelios-enter linear forwards;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+  }
+}
+
+/* Fallback: if scroll-timeline is unsupported, just show the content. */
+@supports not (animation-timeline: view()) {
+  [data-reveal] {
+    opacity: 1;
+  }
+}
+
+/* Institutional hairline rule used between sections. */
+.rule {
+  display: block;
+  height: 1px;
+  background: var(--color-signal);
+  opacity: 0.1;
+  transform-origin: center;
+}
+
+@supports (animation-timeline: view()) {
+  .rule {
+    transform: scaleX(0);
+    animation: aphelios-rule-grow linear forwards;
+    animation-timeline: view();
+    animation-range: entry 0% cover 25%;
+  }
+}
+
+@keyframes aphelios-rule-grow {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 0.1;
+  }
+}
+
+/* Respect user preferences. Silence includes accessibility silence. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  [data-enter],
+  [data-reveal] {
+    animation: none;
+    opacity: 1;
+  }
+  .rule {
+    animation: none;
+    transform: scaleX(1);
+    opacity: 0.1;
+  }
+  .hero-mass {
+    animation: none;
+    font-variation-settings: "wght" 480;
+  }
+}
+
+/* Overdrive: variable-font mass shift on the hero tagline.
+   The text arrives light and settles into its institutional weight,
+   as if it had been written down by hand after the symbol arrived.
+   Requires @property + a variable serif (EB Garamond is variable). */
+@property --aphelios-mass {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 420;
+}
+
+.hero-mass {
+  font-variation-settings: "wght" var(--aphelios-mass);
+  animation: aphelios-mass 2200ms var(--ease-aphelios) forwards;
+  animation-delay: 980ms;
+  will-change: font-variation-settings;
+}
+
+@keyframes aphelios-mass {
+  from {
+    --aphelios-mass: 420;
+  }
+  to {
+    --aphelios-mass: 500;
+  }
+}

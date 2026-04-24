@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 587.85 247.31">
+  <defs>
+    <style>
+      .cls-1 {
+        fill-rule: evenodd;
+        stroke-miterlimit: 4.46;
+        stroke-width: 6.69px;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-4, .cls-5 {
+        stroke: #F4F1E8;
+        stroke-linecap: round;
+      }
+
+      .cls-2 {
+        stroke-width: 4px;
+      }
+
+      .cls-2, .cls-3, .cls-4, .cls-5 {
+        fill: none;
+      }
+
+      .cls-3 {
+        stroke-width: 7px;
+      }
+
+      .cls-4 {
+        stroke-width: 8px;
+      }
+
+      .cls-5 {
+        stroke-width: 5px;
+      }
+    </style>
+  </defs>
+  <g id="svg4407">
+    <g>
+      <path id="path4153" class="cls-4" d="M203.64,143.47c0,55.13-44.68,99.83-99.8,99.84S4.01,198.63,4,143.5v-.03c0-55.13,44.68-99.83,99.8-99.84,55.13,0,99.83,44.68,99.84,99.8v.03Z"/>
+      <path id="path4155" class="cls-3" d="M103.82,11.71v53.9"/>
+      <path id="path4162" class="cls-1" d="M110.64,66.64c0,3.77-3.05,6.82-6.82,6.82s-6.82-3.05-6.82-6.82,3.05-6.82,6.82-6.82,6.82,3.05,6.82,6.82Z"/>
+      <path id="path4164" class="cls-4" d="M104.09,168.28v-52.7"/>
+      <path id="path4166" class="cls-1" d="M110.64,114.4c0,3.77-3.05,6.82-6.82,6.82s-6.82-3.05-6.82-6.82,3.05-6.82,6.82-6.82,6.82,3.05,6.82,6.82Z"/>
+      <path id="path4168" class="cls-4" d="M583.85,143.47c0,55.13-44.68,99.83-99.8,99.84s-99.83-44.68-99.84-99.8v-.03c0-55.13,44.68-99.83,99.8-99.84,55.13,0,99.83,44.68,99.84,99.8v.03Z"/>
+      <path id="path4170" class="cls-3" d="M484.03,11.71v53.9"/>
+      <path id="path4172" class="cls-1" d="M490.85,10.17c0,3.77-3.05,6.82-6.82,6.82s-6.82-3.05-6.82-6.82,3.05-6.82,6.82-6.82,6.82,3.05,6.82,6.82Z"/>
+      <path id="path4174" class="cls-4" d="M484.3,168.28v-52.7"/>
+      <path id="path4176" class="cls-1" d="M490.85,114.4c0,3.77-3.05,6.82-6.82,6.82s-6.82-3.05-6.82-6.82,3.05-6.82,6.82-6.82,6.82,3.05,6.82,6.82Z"/>
+      <path id="path4178" class="cls-5" d="M214.95,143.47h153.39"/>
+      <path id="path4180" class="cls-2" d="M291.65,152.04v15.29"/>
+    </g>
+  </g>
+</svg>
