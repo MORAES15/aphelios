@@ -42,6 +42,7 @@ next-env.d.ts
 
 # claude / oh-my-claudecode runtime state
 .omc/
+.claude/
 CLAUDE.md
 AGENTS.md
 
