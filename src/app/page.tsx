@@ -241,7 +241,7 @@ export default function HomePage() {
 
         <p
           data-reveal
-          className="mt-20 max-w-lg text-balance text-[15px] leading-relaxed text-signal/65 sm:text-[17px]"
+          className="mt-20 max-w-xl text-balance font-serif italic text-[clamp(1.0625rem,1.6vw,1.25rem)] leading-[1.6] text-signal/80"
         >
           The frontier is not a place. It is a discipline of thought.
         </p>
